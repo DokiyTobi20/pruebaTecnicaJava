@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="700.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/8" xmlns:fx="http://javafx.com/fxml/1" fx:controller="login.LoginController">
+    <top>
+        <VBox alignment="CENTER" spacing="15.0" style="-fx-background-color: #ffffff;">
+            <padding>
+                <Insets bottom="40.0" left="30.0" right="30.0" top="40.0"/>
+            </padding>
+            <children>
+                <Label text="SISTEMA" textFill="#2c3e50">
+                    <font>
+                        <Font name="System Bold" size="28.0"/>
+                    </font>
+                </Label>
+                
+                <ImageView fx:id="imgLogo" fitHeight="100.0" fitWidth="100.0" pickOnBounds="true" preserveRatio="true">
+                    <image>
+                        <Image url="@../resources/Logo.png" />
+                    </image>
+                </ImageView>
+            </children>
+        </VBox>
+    </top>
+    
+    <center>
+        <VBox alignment="CENTER" spacing="25.0" style="-fx-background-color: #ffffff;">
+            <padding>
+                <Insets bottom="40.0" left="50.0" right="50.0" top="20.0"/>
+            </padding>
+            <children>
+                
+                <VBox alignment="TOP_LEFT" spacing="8.0">
+                    <Label text="Usuario:" textFill="#2c3e50">
+                        <font>
+                            <Font name="System Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <TextField fx:id="txtUsuario" promptText="Ingrese su nombre de usuario" prefHeight="40.0" prefWidth="230.0" style="-fx-font-size: 14px;"/>
+                </VBox>
+                
+                <VBox alignment="TOP_LEFT" spacing="8.0">
+                    <Label text="Contraseña:" textFill="#2c3e50">
+                        <font>
+                            <Font name="System Bold" size="14.0"/>
+                        </font>
+                    </Label>
+                    <HBox alignment="TOP_LEFT" spacing="0.0">
+                        <PasswordField fx:id="txtContrasena" promptText="Ingrese su contraseña" prefHeight="40.0" prefWidth="400.0" maxWidth="400.0" minWidth="400.0" style="-fx-font-size: 14px;"/>
+                        <Button fx:id="btnMostrarContrasena" onAction="#togglePasswordVisibility" prefHeight="40.0" prefWidth="50.0" maxWidth="50.0" minWidth="50.0" text="👁" style="-fx-background-color: #ecf0f1; -fx-border-color: #bdc3c7; -fx-font-size: 16px;"/>
+                    </HBox>
+                </VBox>
+                
+                <Button fx:id="btnIniciarSesion" onAction="#iniciarSesion" prefHeight="45.0" prefWidth="320.0" style="-fx-background-color: #3498db; -fx-text-fill: white; -fx-font-weight: bold;" text="Iniciar Sesión">
+                    <font>
+                        <Font name="System Bold" size="16.0"/>
+                    </font>
+                </Button>
+                
+                <Hyperlink fx:id="linkRecuperarContrasena" onAction="#recuperarContrasena" text="¿Olvidó su contraseña?" textFill="#27ae60">
+                    <font>
+                        <Font name="System" size="13.0"/>
+                    </font>
+                </Hyperlink>
+                
+                <Label fx:id="lblMensaje" alignment="CENTER" textFill="#e74c3c" visible="false" wrapText="true" maxWidth="320.0">
+                    <font>
+                        <Font name="System" size="12.0"/>
+                    </font>
+                </Label>
+            </children>
+        </VBox>
+    </center>
+    
+</BorderPane>
